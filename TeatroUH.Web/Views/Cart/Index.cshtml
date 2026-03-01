@@ -1,0 +1,47 @@
+﻿@model List<TeatroUH.Application.Models.Cartitem>
+@{
+    ViewData["Title"] = "Mi Carrito";
+    decimal total = ViewBag.Total is decimal d ? d : 0m;
+}
+
+<div class="max-w-5xl mx-auto px-4 py-10">
+    <div class="flex items-start justify-between mb-8">
+        <h1 class="text-3xl font-semibold text-white">Tu Carrito</h1>
+        <form asp-action="Clear" method="post">
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Vaciar</button>
+        </form>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="bg-black/35 p-8 text-center rounded-2xl border border-white/10">
+            <p class="text-white text-lg">El carrito está vacío.</p>
+            <a asp-controller="Funciones" asp-action="Index" class="text-[#C9A24D] mt-4 inline-block">Ver cartelera</a>
+        </div>
+    }
+    else
+    {
+        <div class="bg-black/35 rounded-2xl border border-white/10 overflow-hidden">
+            <div class="divide-y divide-white/10">
+                @foreach (var item in Model)
+                {
+                    <div class="p-5 flex justify-between items-center">
+                        <div class="text-white">
+                            <p class="font-bold">Función #@item.ShowtimeId</p>
+                            <p class="text-sm text-gray-400">Cantidad: @item.Quantity</p>
+                        </div>
+                        <p class="text-white font-bold">₡@( (item.Quantity * 5000).ToString("N2") )</p>
+                    </div>
+                }
+            </div>
+            <div class="p-6 bg-white/5 flex justify-between items-center">
+                <p class="text-xl text-white">Total: <span class="font-bold text-[#C9A24D]">₡@total.ToString("N2")</span></p>
+                <form asp-action="Confirmar" method="post">
+                    <button type="submit" class="bg-[#C9A24D] text-black font-bold px-6 py-3 rounded-lg hover:brightness-110">
+                        Confirmar y Recibir Correo
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

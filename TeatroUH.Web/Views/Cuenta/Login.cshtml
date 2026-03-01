@@ -1,0 +1,50 @@
+﻿@model TeatroUH.Application.DTOs.LoginDTO
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="max-w-md mx-auto px-6 py-10">
+
+    <h1 class="text-2xl font-semibold text-white mb-6">
+        Iniciar sesión
+    </h1>
+
+    <form asp-action="Login" method="post" class="space-y-4">
+        @Html.AntiForgeryToken()
+
+        <!-- Campo de Email -->
+        <div>
+            <label asp-for="Email" class="block text-sm text-gray-300 mb-1">Correo electrónico</label>
+            <input asp-for="Email" type="email"
+                   class="w-full rounded-md bg-black/30 border border-white/15 px-3 py-2 text-white"
+                   placeholder="usuario@ejemplo.com" />
+            <span asp-validation-for="Email" class="text-sm text-red-400"></span>
+        </div>
+
+        <!-- Campo de Contraseña -->
+        <div>
+            <label asp-for="Password" class="block text-sm text-gray-300 mb-1">Contraseña</label>
+            <input asp-for="Password" type="password"
+                   class="w-full rounded-md bg-black/30 border border-white/15 px-3 py-2 text-white"
+                   placeholder="Contraseña" />
+            <span asp-validation-for="Password" class="text-sm text-red-400"></span>
+        </div>
+
+        <!-- Google reCAPTCHA -->
+        <div class="g-recaptcha" data-sitekey="6Lc7p2gsAAAAAEE4A0JYOPH142Lqa9ccf2DTopd1"></div>
+        <span class="text-danger" asp-validation-summary="ModelOnly"></span>
+
+        <!-- Botón de login -->
+        <button type="submit"
+                class="w-full mt-4 rounded-lg py-2 font-semibold bg-[#C9A24D] text-black hover:bg-[#b08f3f] transition">
+            Iniciar sesión
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+}
+
